@@ -20,6 +20,7 @@ async function loadData() {
   if (base.length < 100 || !base.every(valid)) throw new Error('데이터 오류');
   all = base;
 }
+const VISIT = crypto.getRandomValues(new Uint32Array(1))[0]; // 방문마다 다른 번호
 const S = { win: 50, strategy: 'mix', shape: 'auto', due: true, minlen: 3, roll: 0, tab: 'runs', num: 0 };
 const KEEP = ['win', 'strategy', 'shape', 'due', 'minlen'];
 const OPTIONS = {
@@ -109,7 +110,7 @@ function animate() {
 function renderGames() {
   const ds = all.slice(-S.win), st = L.numberStats(ds), c = L.classify(ds), last = all[all.length - 1][0];
   const late = new Set(L.overdue(ds).map((s) => s.n));
-  const recs = L.recommend(ds, { strategy: S.strategy, shape: S.shape, due: S.due, games: 5, seed: last * 1000 + S.win + S.roll * 7 });
+  const recs = L.recommend(ds, { strategy: S.strategy, shape: S.shape, due: S.due, games: 5, seed: VISIT + last * 1000 + S.win + S.roll * 7 });
   $('again').textContent = `${last + 1}회 번호 다시 뽑기`;
   const html = recs.map(({ nums }, i) => {
     const why = L.runs(nums).filter((r) => r.length > 1).map((r) => {
