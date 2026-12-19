@@ -247,3 +247,11 @@ document.addEventListener('pointerdown', show);
   const last = all[all.length - 1];
   if (Date.now() > Date.parse(last[1]) + 9 * 864e5) say(`최신 회차가 아직 반영되지 않았습니다. ${last[0]}회(${last[1]})까지의 데이터입니다.`);
 })();
+
+const help = $('help');
+$('helpO').onclick = () => { help.showModal(); help.scrollTop = 0; };
+$('helpX').onclick = () => help.close();
+help.onclick = (e) => { // 창 바깥을 누르면 닫는다
+  const r = help.getBoundingClientRect();
+  if (e.target === help && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) help.close();
+};
