@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로또 6/45 번호 생성기</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="로또 6/45 최근 50회, 100회의 연번과 출현 기록을 보고 번호 5게임을 뽑아 보는 페이지">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fbc400'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tab="gen">
+<header>
+  <h1>로또 6/45 번호 생성기</h1>
+  <div id="latest"></div>
+  <div class="sub" id="source" role="status"></div>
+  <div class="tools"><div class="seg" id="win" role="group" aria-label="분석 구간"></div></div>
+</header>
+<main>
+  <section id="stage" aria-label="번호 추천">
+    <div class="opt"><span>추천 방식</span><div class="seg" id="strategy" role="group" aria-label="추천 방식"></div></div>
+    <div class="opt"><span>연번</span><div class="seg" id="shape" role="group" aria-label="연번 형태"></div></div>
+    <div class="opt"><span>안 나온 수</span><div class="seg" id="due" role="group" aria-label="오래 안 나온 번호 넣기"></div></div>
+    <div id="games"></div>
+    <button id="again"></button>
+    <p class="note">공을 누르면 기록을 봅니다. 1등 확률은 어떤 조합이든 같습니다. 동행복권과 무관한 비공식 페이지이며, 복권은 19세 이상만 살 수 있습니다.</p>
+  </section>
+  <div id="side">
+    <div id="tabs" role="tablist" aria-label="분석"></div>
+    <section class="panel" id="p-runs" role="tabpanel" aria-label="연번">
+      <div class="tiles" id="tiles"></div>
+      <div><h2>회차별 흐름 <span class="sub" id="range"></span></h2><div class="strip" id="strip"></div>
+        <div class="keys"><span><i></i>연번 없음</span><span><i style="background:var(--blue)"></i>2연번</span><span><i style="background:var(--orange)"></i>3연번 이상</span><span id="ever"></span></div></div>
+      <div class="cols"><div><h2>2연번 <span class="sub" id="twoN"></span></h2><div class="scroll" id="two"></div></div>
+        <div><h2>3연번 이상 <span class="sub" id="threeN"></span></h2><div class="scroll" id="three"></div></div></div>
+    </section>
+    <section class="panel" id="p-streak" role="tabpanel" aria-label="연속 출현">
+      <p id="open"></p>
+      <div class="cols"><div><h2>여러 회차에 잇따라 나온 번호</h2><div class="seg" id="minlen" role="group" aria-label="최소 연속 횟수"></div><div class="scroll" id="streaks"></div></div>
+        <div><h2>이어서 또 나온 비율</h2><div id="cont"></div></div></div>
+    </section>
+    <section class="panel" id="p-late" role="tabpanel" aria-label="안 나온 번호">
+      <div class="cols"><div><h2>10회 이상 안 나온 번호 <span class="sub" id="lateN"></span></h2><div class="scroll" id="late"></div></div>
+        <div><h2>안 나온 기간별, 다음 회차에 나온 비율</h2><div id="gap"></div></div></div>
+    </section>
+    <section class="panel" id="p-nums" role="tabpanel" aria-label="번호별">
+      <p class="sub" id="heatnote"></p><div class="heat" id="heat"></div><div id="pick" aria-live="polite"></div>
+    </section>
+    <section class="panel" id="p-test" role="tabpanel" aria-label="검증">
+      <p>최근 200회마다 그 직전까지의 데이터로 20게임씩 추천해 실제 당첨번호와 비교했습니다. 무작위로 고르면 게임당 평균 0.8개가 맞습니다.</p><div id="bt"></div>
+    </section>
+  </div>
+</main>
+<div id="tip" hidden></div>
+<script src="analysis.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
